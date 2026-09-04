@@ -13,6 +13,7 @@ import 'package:jpnese2u/service/user_session/service.dart';
 import 'package:jpnese2u/service/window_factory/constant.dart';
 import 'package:jpnese2u/service/window_factory/service.dart';
 import 'package:jpnese2u/ui/root_tray/constant.dart';
+import 'package:jpnese2u/util/constant/constant.dart';
 import 'package:tray_manager/tray_manager.dart';
 
 class RootTray with TrayListener {
@@ -21,7 +22,9 @@ class RootTray with TrayListener {
   Future<void> initialize() async {
     trayManager.addListener(this);
 
-    await trayManager.setIcon(Assets.images.trayIcon.path);
+    await trayManager.setIcon(
+      kIsWindows ? Assets.images.trayIconIco : Assets.images.trayIconPng.path,
+    );
     await trayManager.setToolTip('Japanese2U');
 
     await _loadContextMenu();

@@ -3,6 +3,7 @@ flutter run -d macos --dart-define-from-file dart_define/main.json
 flutter run -d windows --dart-define-from-file dart_define/main.json
 
 flutter build macos --dart-define-from-file dart_define/main.json --release
+flutter build windows --dart-define-from-file dart_define/main.json --release
 
 dart run build_runner build
 
