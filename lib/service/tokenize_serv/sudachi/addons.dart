@@ -152,7 +152,7 @@ extension MorphemeExt on List<Morpheme> {
         final mergedSurface = StringBuffer(current.surface);
         final mergedReading = StringBuffer(current.readingForm);
         final mergedNormalized = StringBuffer(current.normalizedForm);
-        
+
         int j = i + 1;
 
         // Track whether the current chain contains a verb or adjective stem
@@ -282,7 +282,9 @@ extension MorphemeExt on List<Morpheme> {
   }
 }
 
-SudachiConfig get sudachiBaseConfig => SudachiConfig(
-  configPath: AppDirent.getInstance.sudachiConfigFile.path,
-  dictionaryPath: AppDirent.getInstance.sudachiDictionaryFile.path,
-);
+SudachiConfig sudachiBaseConfig(AppDirent appDirent) {
+  return SudachiConfig(
+    configPath: appDirent.sudachiConfigFile.path,
+    dictionaryPath: appDirent.sudachiDictionaryFile.path,
+  );
+}

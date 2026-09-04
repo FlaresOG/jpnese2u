@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:jpnese2u/main.dart';
 import 'package:jpnese2u/service/tokenize_serv/model.dart';
 
 import 'package:jpnese2u/theme/app_color.dart';

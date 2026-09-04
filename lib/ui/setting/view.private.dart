@@ -8,10 +8,9 @@ class _DepsProvider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settingsCubit = SettingVM(
-      appDirents: AppDirent.getInstance,
-      permissionServ: IPermissionServ.getInstance,
-      downloaderServ: DownloaderServ.getInstance,
-      userSessionService: UserSessionService.getInstance,
+      appDirents: sl<AppDirent>(),
+      permissionServ: sl<IPermissionServ>(),
+      downloaderServ: sl<DownloaderServ>(),
     );
 
     return FutureBuilder(

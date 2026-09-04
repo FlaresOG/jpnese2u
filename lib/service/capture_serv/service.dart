@@ -5,7 +5,7 @@ import 'package:jpnese2u/service/capture_serv/interface.dart';
 import 'package:jpnese2u/util/app_dirent.dart';
 import 'package:jpnese2u/util/extension/list_ext.dart';
 
-class CaptureServ implements ICaptureService {
+class CaptureServ implements ICaptureServ {
   const CaptureServ({
     required this._appDirents,
   });

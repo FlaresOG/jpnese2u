@@ -16,14 +16,15 @@ class SudachiTokenizeServ implements ITokenizeServ {
   SudachiDictionary? _dictionary;
   SudachiTokenizer? _tokenizer;
 
-  SudachiTokenizeServ();
+  final AppDirent _appDirent;
+  SudachiTokenizeServ({required this._appDirent});
 
   @override
   bool get isAvailable => _dictionary != null && _tokenizer != null;
 
   @override
   Future<bool> init() async {
-    final sudachiConfigFile = AppDirent.getInstance.sudachiConfigFile;
+    final sudachiConfigFile = _appDirent.sudachiConfigFile;
 
     if (!await sudachiConfigFile.exists()) {
       final configData = await rootBundle.loadString(
@@ -75,9 +76,11 @@ class SudachiTokenizeServ implements ITokenizeServ {
   Future<SudachiDictionary?> _initDictionary() async {
     final snapshot = await asyncGuard(() async {
       final dictionary = SudachiDictionary();
+      final baseConfig = sudachiBaseConfig(_appDirent);
+
       await dictionary.init(
-        configPath: sudachiBaseConfig.configPath,
-        dictionaryPath: sudachiBaseConfig.dictionaryPath,
+        configPath: baseConfig.configPath,
+        dictionaryPath: baseConfig.dictionaryPath,
       );
 
       return dictionary;

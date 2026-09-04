@@ -14,8 +14,8 @@ class _DepsProvider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = CaptureTranslateVM(
-      ocrServ: IOCRService.getInstance,
-      tokenizeServ: ITokenizeServ.getInstance,
+      ocrServ: sl<IOCRService>(),
+      tokenizeServ: sl<ITokenizeServ>(),
     );
 
     return MultiRepositoryProvider(
@@ -52,7 +52,7 @@ class _CaptureImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tempDir = AppDirent.getInstance;
+    final tempDir = sl<AppDirent>();
     final windowId = context.read<WindowController>().windowId;
     final path = "$tempDir/capture_translate_$windowId.png";
 

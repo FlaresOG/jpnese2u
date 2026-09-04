@@ -4,12 +4,10 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
-import 'package:jm_dict/jm_dict.dart';
 import 'package:jpnese2u/gen/assets.gen.dart';
 import 'package:jpnese2u/service/capture_serv/interface.dart';
 import 'package:jpnese2u/service/permission_serv/interface.dart';
 import 'package:jpnese2u/service/tokenize_serv/interface.dart';
-import 'package:jpnese2u/service/user_session/service.dart';
 import 'package:jpnese2u/service/window_factory/constant.dart';
 import 'package:jpnese2u/service/window_factory/service.dart';
 import 'package:jpnese2u/ui/root_tray/constant.dart';
@@ -18,6 +16,18 @@ import 'package:tray_manager/tray_manager.dart';
 
 class RootTray with TrayListener {
   HotKey? _captureHotKey;
+
+  final IPermissionServ _permissionServ;
+  final ICaptureServ _captureServ;
+  final ITokenizeServ _tokenizeServ;
+  final WindowFactoryServ _windowFactoryServ;
+
+  RootTray({
+    required this._permissionServ,
+    required this._tokenizeServ,
+    required this._windowFactoryServ,
+    required this._captureServ,
+  });
 
   Future<void> initialize() async {
     trayManager.addListener(this);
@@ -41,12 +51,7 @@ class RootTray with TrayListener {
     await kRootTrayChannel.setMethodCallHandler((call) async {
       switch (call.method) {
         case RootTrayMethod.reloadTokenizer:
-          await ITokenizeServ.getInstance.init();
-          _loadContextMenu();
-          break;
-
-        case RootTrayMethod.reloadUserSession:
-          await UserSessionService.getInstance.init();
+          await _tokenizeServ.init();
           _loadContextMenu();
           break;
 
@@ -85,33 +90,13 @@ class RootTray with TrayListener {
           MenuItem(
             key: MenuItemEnum.settings.name,
             label: MenuItemEnum.settings.label,
-            onClick: (_) => WindowFactoryServ.getInstance.showSettingsWindow(),
+            onClick: (_) => _windowFactoryServ.showSettingsWindow(),
           ),
           if (!kReleaseMode)
             MenuItem(
               key: MenuItemEnum.debug.name,
               label: MenuItemEnum.debug.label,
-              onClick: (_) async {
-                final dict = JMDict();
-                await dict.initFromAsset(
-                  assetPath: Assets.dictionaries.jMdictENG,
-                );
-                dict.removeCachedFiles();
-                dict.clearObjectBoxData();
-                dict.close();
-
-                final screenRecordPermission = await IPermissionServ.getInstance
-                    .checkScreenRecord();
-                print(
-                  'Can Record Screen: ${screenRecordPermission == .granted}',
-                );
-                print(
-                  'Tokenizer Available: ${ITokenizeServ.getInstance.isAvailable}',
-                );
-                print(
-                  'UserSession: ${UserSessionService.getInstance.userSession.toJson()}',
-                );
-              },
+              onClick: (_) async {},
             ),
           MenuItem.separator(),
           MenuItem(
@@ -127,10 +112,10 @@ class RootTray with TrayListener {
   Future<void> _onCapture() async {
     if (!await _canPerformCapture) return;
 
-    final capturedData = await ICaptureService.getInstance.capture();
+    final capturedData = await _captureServ.capture();
     if (capturedData == null) return;
 
-    WindowFactoryServ.getInstance.showCaptureTranslateWindow(capturedData);
+    _windowFactoryServ.showCaptureTranslateWindow(capturedData);
   }
 
   Future<void> _onExit() async {
@@ -146,12 +131,9 @@ class RootTray with TrayListener {
   }
 
   Future<bool> get _canPerformCapture async {
-    final permissionServ = IPermissionServ.getInstance;
-    final tokenizerServ = ITokenizeServ.getInstance;
-
-    final screenRecordPermission = await permissionServ.checkScreenRecord();
+    final screenRecordPermission = await _permissionServ.checkScreenRecord();
     final canRecordScreen = screenRecordPermission == .granted;
 
-    return canRecordScreen && tokenizerServ.isAvailable;
+    return canRecordScreen && _tokenizeServ.isAvailable;
   }
 }

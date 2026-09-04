@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:desktop_multi_window/desktop_multi_window.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:jpnese2u/main.dart';
 import 'package:jpnese2u/service/ocr_serv/interface.dart';
 import 'package:jpnese2u/service/tokenize_serv/interface.dart';
 import 'package:jpnese2u/ui/capture_translate/model.dart';

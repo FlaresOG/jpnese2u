@@ -4,21 +4,16 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import 'package:desktop_multi_window/desktop_multi_window.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:jpnese2u/api/renshuu_api/api.dart';
-import 'package:jpnese2u/api/renshuu_api/dio.dart';
 import 'package:jpnese2u/main.dart';
-import 'package:jpnese2u/repository/shared_pref_repo/secure_storage.dart';
 import 'package:jpnese2u/service/capture_serv/interface.dart';
 import 'package:jpnese2u/service/capture_serv/service.dart';
 import 'package:jpnese2u/service/download_serv/service.dart';
 import 'package:jpnese2u/service/ocr_serv/interface.dart';
 import 'package:jpnese2u/service/permission_serv/interface.dart';
 import 'package:jpnese2u/service/token_definition_serv/interface.dart';
-import 'package:jpnese2u/service/token_definition_serv/renshuu/service.dart';
+import 'package:jpnese2u/service/token_definition_serv/jmdict/service.dart';
 import 'package:jpnese2u/service/tokenize_serv/interface.dart';
 import 'package:jpnese2u/service/tokenize_serv/sudachi/service.dart';
-import 'package:jpnese2u/service/user_session/service.dart';
 import 'package:jpnese2u/ui/root_tray/view.dart';
 
 import 'package:jpnese2u/ui/setting/view.dart';
@@ -32,8 +27,6 @@ import 'package:jpnese2u/ui/capture_translate/view.dart';
 import 'package:jpnese2u/util/constant/constant.dart';
 
 class WindowFactoryServ {
-  static WindowFactoryServ get getInstance => getIt<WindowFactoryServ>();
-
   const WindowFactoryServ();
 
   Future<void> routing() async {
@@ -51,9 +44,11 @@ class WindowFactoryServ {
         case SettingWindowArguments():
           _showSettingsWindow(windowController);
       }
-    } else {
-      _showRootTray();
+
+      return;
     }
+
+    _showRootTray();
   }
 
   Future<void> showCaptureTranslateWindow(CapturedData data) async {
@@ -79,31 +74,30 @@ class WindowFactoryServ {
 
     final appDirents = AppDirent();
     final permissionServ = IPermissionServ.platformInstance();
-    final tokenizer = SudachiTokenizeServ();
+    final tokenizeServ = SudachiTokenizeServ(appDirent: appDirents);
+    final captureServ = CaptureServ(appDirents: appDirents);
 
-    final secureSharedPrefRepo = const SecureSharedPrefRepo(
-      storage: FlutterSecureStorage(),
-    );
-    final userSessionService = UserSessionService(
-      secureSharedPrefRepo: secureSharedPrefRepo,
-    );
-
-    getIt
+    sl
       ..registerSingleton<AppDirent>(appDirents)
       ..registerSingleton<IPermissionServ>(permissionServ)
       ..registerSingleton<ITokenizeServ>(
-        tokenizer,
+        tokenizeServ,
         dispose: (param) => param.dispose(),
       )
-      ..registerSingleton<ICaptureService>(CaptureServ(appDirents: appDirents))
-      ..registerSingleton<UserSessionService>(userSessionService);
+      ..registerSingleton<ICaptureServ>(captureServ);
 
     await appDirents.init();
     await permissionServ.requestScreenRecord();
-    await tokenizer.init();
-    await userSessionService.init();
+    await tokenizeServ.init();
 
-    await RootTray().initialize();
+    final tray = RootTray(
+      captureServ: captureServ,
+      permissionServ: permissionServ,
+      tokenizeServ: tokenizeServ,
+      windowFactoryServ: sl<WindowFactoryServ>(),
+    );
+
+    await tray.initialize();
   }
 
   void _showCaptureTranslateWindow(
@@ -120,37 +114,23 @@ class WindowFactoryServ {
 
     final appDirents = AppDirent();
     final ocrServ = IOCRService.platformInstance();
-    final tokenizer = SudachiTokenizeServ();
+    final tokenizeServ = SudachiTokenizeServ(appDirent: appDirents);
 
-    final secureSharedPrefRepo = const SecureSharedPrefRepo(
-      storage: FlutterSecureStorage(),
-    );
-    final userSessionService = UserSessionService(
-      secureSharedPrefRepo: secureSharedPrefRepo,
-    );
-
-    getIt
+    sl
       ..registerSingleton<AppDirent>(appDirents)
       ..registerSingleton<IOCRService>(ocrServ)
       ..registerSingleton<ITokenizeServ>(
-        tokenizer,
+        tokenizeServ,
         dispose: (param) => param.dispose(),
-      )
-      ..registerSingleton<UserSessionService>(userSessionService);
+      );
 
     await appDirents.init();
-    await tokenizer.init();
-    await userSessionService.init();
+    await tokenizeServ.init();
 
-    final tokenDefinitionServ = RenshuuServ(
-      api: RenshuuApi(
-        RenshuuDio(
-          renshuuApiKey: userSessionService.userSession.renshuuApiKey!,
-        ),
-      ),
-    );
+    final tokenDefinitionServ = JMDictService();
+    await tokenDefinitionServ.init();
 
-    getIt.registerSingleton<ITokenDefinitionServ>(
+    sl.registerSingleton<ITokenDefinitionServ>(
       tokenDefinitionServ,
       dispose: (param) => param.dispose(),
     );
@@ -179,25 +159,16 @@ class WindowFactoryServ {
     final appDirents = AppDirent();
     final permissionServ = IPermissionServ.platformInstance();
 
-    final secureSharedPrefRepo = const SecureSharedPrefRepo(
-      storage: FlutterSecureStorage(),
-    );
-    final userSessionService = UserSessionService(
-      secureSharedPrefRepo: secureSharedPrefRepo,
-    );
-
-    getIt
+    sl
       ..registerSingleton<AppDirent>(appDirents)
       ..registerSingleton<IPermissionServ>(permissionServ)
       ..registerSingleton<DownloaderServ>(
         DownloaderServ(appDirents: appDirents),
         dispose: (param) => param.dispose(),
-      )
-      ..registerSingleton<UserSessionService>(userSessionService);
+      );
 
     await appDirents.init();
     await permissionServ.requestScreenRecord();
-    await userSessionService.init();
 
     runApp(
       MaterialApp(

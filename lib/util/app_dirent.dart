@@ -1,11 +1,8 @@
 import 'dart:io';
 
-import 'package:jpnese2u/main.dart';
 import 'package:path_provider/path_provider.dart';
 
 class AppDirent {
-  static AppDirent get getInstance => getIt<AppDirent>();
-
   AppDirent();
 
   late final Directory temporaryDir;

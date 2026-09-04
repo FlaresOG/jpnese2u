@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http_status_code/http_status_code.dart';
-import 'package:jpnese2u/main.dart';
 
 import 'package:jpnese2u/util/app_dirent.dart';
 import 'package:jpnese2u/util/async_guard.dart';
@@ -10,8 +9,6 @@ import 'package:jpnese2u/util/async_guard.dart';
 import 'package:path/path.dart' as path;
 
 class DownloaderServ {
-  static DownloaderServ get getInstance => getIt<DownloaderServ>();
-
   final Dio _dio;
   final AppDirent _appDirents;
 

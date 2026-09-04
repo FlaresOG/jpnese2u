@@ -4,7 +4,7 @@ import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:jpnese2u/service/window_factory/service.dart';
 import 'package:window_manager/window_manager.dart';
 
-final getIt = GetIt.instance;
+final sl = GetIt.instance;
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,7 +13,7 @@ Future<void> main(List<String> args) async {
   await windowManager.ensureInitialized();
 
   final windowFactoryServ = const WindowFactoryServ();
-  getIt.registerSingleton<WindowFactoryServ>(windowFactoryServ);
+  sl.registerSingleton<WindowFactoryServ>(windowFactoryServ);
 
   await windowFactoryServ.routing();
 }

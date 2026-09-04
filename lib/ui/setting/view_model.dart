@@ -10,13 +10,11 @@ import 'package:jpnese2u/config/dart_define.dart';
 import 'package:jpnese2u/service/download_serv/service.dart';
 import 'package:jpnese2u/service/permission_serv/interface.dart';
 import 'package:jpnese2u/service/tokenize_serv/sudachi/addons.dart';
-import 'package:jpnese2u/service/user_session/service.dart';
 import 'package:jpnese2u/service/window_factory/constant.dart';
 import 'package:jpnese2u/util/app_dirent.dart';
 import 'package:jpnese2u/util/async_guard.dart';
 import 'package:jpnese2u/util/constant/file_extension.dart';
 import 'package:jpnese2u/util/extension/async_snapshot_ext.dart';
-import 'package:jpnese2u/util/function/validate_renshuu_api_key.dart';
 import 'package:jpnese2u/util/ignored_exception.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sudachi_dart/sudachi_dart.dart';
@@ -38,13 +36,11 @@ class SettingVM extends Cubit<SettingState> {
   final AppDirent _appDirents;
   final IPermissionServ _permissionServ;
   final DownloaderServ _downloaderServ;
-  final UserSessionService _userSessionService;
 
   SettingVM({
     required this._appDirents,
     required this._permissionServ,
     required this._downloaderServ,
-    required this._userSessionService,
   }) : super(
          const SettingState(
            screenRecordStatus: .denied,
@@ -185,28 +181,28 @@ class SettingVM extends Cubit<SettingState> {
       },
     );
   }
-
-  Future<AsyncSnapshot<bool>> setRenshuuApiKey(String key) async {
-    final snapshot = await asyncGuard(
-      () async {
-        final isValidKey = await validateRenshuuApiKey(key);
-
-        if (!isValidKey) throw Exception('Invalid Renshuu API key');
-
-        await _userSessionService.saveRenshuuApiKey(key);
-        kRootTrayChannel.invokeMethod(RootTrayMethod.reloadUserSession);
-
-        return true;
-      },
-    );
-
-    if (isClosed) return const .nothing();
-
-    return snapshot.fold(
-      onData: (data) => .withData(.done, data),
-      onError: (error, stackTrace) =>
-          .withError(.done, error, stackTrace ?? .empty),
-      orElse: () => const .nothing(),
-    );
-  }
 }
+
+  // Future<AsyncSnapshot<bool>> setRenshuuApiKey(String key) async {
+  //   final snapshot = await asyncGuard(
+  //     () async {
+  //       final isValidKey = await validateRenshuuApiKey(key);
+
+  //       if (!isValidKey) throw Exception('Invalid Renshuu API key');
+
+  //       await _userSessionService.saveRenshuuApiKey(key);
+  //       kRootTrayChannel.invokeMethod(RootTrayMethod.reloadUserSession);
+
+  //       return true;
+  //     },
+  //   );
+
+  //   if (isClosed) return const .nothing();
+
+  //   return snapshot.fold(
+  //     onData: (data) => .withData(.done, data),
+  //     onError: (error, stackTrace) =>
+  //         .withError(.done, error, stackTrace ?? .empty),
+  //     orElse: () => const .nothing(),
+  //   );
+  // }

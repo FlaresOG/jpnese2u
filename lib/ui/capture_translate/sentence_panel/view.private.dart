@@ -27,7 +27,7 @@ class _DepsProvider extends StatelessWidget {
               sentenceData: sentence,
               rawTokens: rawTokens,
               selectionCubit: selectionCubit,
-              tokenDefService: ITokenDefinitionServ.getInstance,
+              tokenDefService: sl<ITokenDefinitionServ>(),
             ),
           ),
         ],
