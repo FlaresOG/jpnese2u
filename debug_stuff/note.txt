@@ -1,5 +1,0 @@
-https://pub.dev/packages/jmdict_fast ❌
-
-https://pub.dev/packages/jm_dict
-https://github.com/yomidevs/jmdict-yomitan#jmdict-for-yomitan
-https://pub.dev/packages/kanji_dictionary

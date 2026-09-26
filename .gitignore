@@ -82,3 +82,6 @@ doc/api/
 gen
 
 assets/dictionaries/**
+
+# Local debugging scratch files (kept on disk, not tracked)
+debug_stuff/
