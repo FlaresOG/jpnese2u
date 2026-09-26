@@ -9,7 +9,6 @@ final sl = GetIt.instance;
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   await hotKeyManager.unregisterAll();
-
   await windowManager.ensureInitialized();
 
   final windowFactoryServ = const WindowFactoryServ();

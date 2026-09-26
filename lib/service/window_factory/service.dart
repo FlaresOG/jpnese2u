@@ -40,9 +40,11 @@ class WindowFactoryServ {
       switch (windowArgs) {
         case CaptureTranslateWindowArguments():
           _showCaptureTranslateWindow(windowController, windowArgs);
+          break;
 
         case SettingWindowArguments():
           _showSettingsWindow(windowController);
+          break;
       }
 
       return;

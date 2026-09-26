@@ -32,6 +32,8 @@ dependencies:
     git:
       url: https://github.com/Flares243/jm_dict.git
       ref: master
+  methods_mapper:
+    path: D:/code/flutter_plugins/methods_mapper
   sudachi_dart: ^0.0.7
   cupertino_icons: ^1.0.8
   google_mlkit_text_recognition: ^0.15.1

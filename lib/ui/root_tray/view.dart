@@ -71,7 +71,7 @@ class RootTray with TrayListener {
 
     await hotKeyManager.register(
       _captureHotKey!,
-      keyUpHandler: (_) => _onCapture(),
+      keyDownHandler: (_) => _onCapture(),
     );
   }
 
