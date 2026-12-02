@@ -11,6 +11,12 @@ analyzer:
     - "**/*.freezed.dart"
     - "**/*.mapper.dart"
     - lib/generated_plugin_registrant.dart
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:

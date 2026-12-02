@@ -189,10 +189,4 @@ class IpadicToken extends RawToken {
     reading: reading,
     pronunciation: pronunciation,
   );
-
-  @override
-  Map<String, Object?> toPayload() => toJson();
-
-  factory IpadicToken.fromPayload(Map<String, Object?> payload) =>
-      IpadicToken.fromJson(payload);
 }

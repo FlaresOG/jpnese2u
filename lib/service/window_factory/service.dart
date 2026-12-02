@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:desktop_multi_window/desktop_multi_window.dart';
 import 'package:jpnese2u/main.dart';

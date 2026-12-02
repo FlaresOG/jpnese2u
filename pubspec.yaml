@@ -63,6 +63,9 @@ dependencies:
   http_status_code: ^0.0.2
   hotkey_manager: ^0.2.3
 
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

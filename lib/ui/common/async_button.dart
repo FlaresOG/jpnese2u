@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// A button wrapper that disables itself and shows a loading indicator while
 /// [onPressed] is running. Pass [onPressed] as null to disable without loading.
