@@ -79,4 +79,19 @@ class SudachiToken extends RawToken {
     pos: pos,
     reading: readingForm,
   );
+
+  @override
+  RawToken withAppendedSurface(String extra) => SudachiToken(
+    tokenId: tokenId,
+    surface: surface + extra,
+    dictionaryForm: dictionaryForm,
+    normalizedForm: normalizedForm,
+    readingForm: readingForm,
+    pos: pos,
+    posSub: posSub,
+    posSub2: posSub2,
+    posSub3: posSub3,
+    conjugationType: conjugationType,
+    conjugationForm: conjugationForm,
+  );
 }

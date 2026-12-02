@@ -94,6 +94,29 @@ class UnidicToken extends RawToken {
     pos: pos,
     reading: lemmaReading,
   );
+
+  @override
+  RawToken withAppendedSurface(String extra) => UnidicToken(
+    tokenId: tokenId,
+    surface: surface + extra,
+    pos: pos,
+    posSub: posSub,
+    posSub2: posSub2,
+    posSub3: posSub3,
+    conjugationType: conjugationType,
+    conjugationForm: conjugationForm,
+    lemmaReading: lemmaReading,
+    baseForm: baseForm,
+    orth: orth,
+    pronunciation: pronunciation,
+    orthBase: orthBase,
+    pronBase: pronBase,
+    goshu: goshu,
+    iType: iType,
+    iForm: iForm,
+    fType: fType,
+    fForm: fForm,
+  );
 }
 
 // IPADIC standard 9-field feature indices:
@@ -151,4 +174,25 @@ class IpadicToken extends RawToken {
     pos: pos,
     reading: reading,
   );
+
+  @override
+  RawToken withAppendedSurface(String extra) => IpadicToken(
+    tokenId: tokenId,
+    surface: surface + extra,
+    pos: pos,
+    posSub: posSub,
+    posSub2: posSub2,
+    posSub3: posSub3,
+    conjugationType: conjugationType,
+    conjugationForm: conjugationForm,
+    baseForm: baseForm,
+    reading: reading,
+    pronunciation: pronunciation,
+  );
+
+  @override
+  Map<String, Object?> toPayload() => toJson();
+
+  factory IpadicToken.fromPayload(Map<String, Object?> payload) =>
+      IpadicToken.fromJson(payload);
 }

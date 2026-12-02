@@ -3,14 +3,14 @@ import 'package:jpnese2u/api/renshuu_api/models/extension.dart';
 import 'package:jpnese2u/api/renshuu_api/models/word_search_res_entity.dart';
 import 'package:jpnese2u/service/token_definition_serv/interface.dart';
 import 'package:jpnese2u/service/token_definition_serv/model.dart';
-import 'package:jpnese2u/service/tokenize_serv/sudachi/model.dart';
+import 'package:jpnese2u/service/tokenize_serv/model.dart';
 
-class MockRenshuuServ implements ITokenDefinitionServ<SudachiToken> {
+class MockRenshuuServ implements ITokenDefinitionServ {
   const MockRenshuuServ();
 
   @override
   Future<List<TokenDefinitionData>?> getTokenDefinition(
-    SudachiToken token, {
+    RawToken token, {
     CancelToken? cancelToken,
   }) async {
     return [

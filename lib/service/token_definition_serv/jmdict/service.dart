@@ -2,9 +2,10 @@ import 'package:jm_dict/jm_dict.dart';
 import 'package:jpnese2u/gen/assets.gen.dart';
 import 'package:jpnese2u/service/token_definition_serv/interface.dart';
 import 'package:jpnese2u/service/token_definition_serv/model.dart';
+import 'package:jpnese2u/service/tokenize_serv/model.dart';
 import 'package:jpnese2u/service/tokenize_serv/sudachi/model.dart';
 
-class JMDictService implements ITokenDefinitionServ<SudachiToken> {
+class JMDictService implements ITokenDefinitionServ {
   final JMDict _jmdict = JMDict();
 
   Future<void> init() async {
@@ -13,37 +14,16 @@ class JMDictService implements ITokenDefinitionServ<SudachiToken> {
     );
   }
 
-  @override
-  Future<List<TokenDefinitionData>?> getTokenDefinition(
-    SudachiToken token,
-  ) async {
-    // printPrettyJson({
-    //   'term': token.surface,
-    //   'dictionaryForm': token.dictionaryForm,
-    //   'readingForm': token.readingForm,
-    //   'partOfSpeech': token.pos,
-    // });
-    // for (final r
-    //     in _jmdict.search(keyword: token.dictionaryForm, limit: 10) ??
-    //         <JMDictEntry>[]) {
-    //   printPrettyJson({
-    //     'kanjiElements': r.kanjiElements?.map((k) => k.element).toList(),
-    //     'readingElements': r.readingElements.map((r) => r.element).toList(),
-    //     'partOfSpeeches': r.senseElements
-    //         .expand((s) => s.partOfSpeeches ?? <PartOfSpeech>{})
-    //         .map((p) => p.name)
-    //         .toList(),
-    //     'glossaries': r.senseElements
-    //         .expand((s) => s.glossaries)
-    //         .map((g) => g.text)
-    //         .toList(),
-    //   });
-    // }
+  String _resolveQuery(RawToken token) {
+    if (token is SudachiToken) return token.dictionaryForm;
+    return token.surface;
+  }
 
-    final entries = _jmdict.search(
-      keyword: token.dictionaryForm,
-      limit: 10,
-    );
+  @override
+  Future<List<TokenDefinitionData>?> getTokenDefinition(RawToken token) async {
+    final query = _resolveQuery(token);
+
+    final entries = _jmdict.search(keyword: query, limit: 10);
 
     if (entries == null) return null;
     if (entries.isEmpty) return [];

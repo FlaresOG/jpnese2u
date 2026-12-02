@@ -11,6 +11,8 @@ abstract class RawToken {
 
   CaptureTokenData toCaptureTokenData();
 
+  RawToken withAppendedSurface(String extra);
+
   @override
   toString() => 'RawToken(tokenId: $tokenId, surface: $surface)';
 }

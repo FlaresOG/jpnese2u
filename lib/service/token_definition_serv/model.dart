@@ -1,3 +1,8 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'model.g.dart';
+
+@JsonSerializable(explicitToJson: true)
 class TokenDefinitionData {
   final String? kanji;
   final String? hiragana;
@@ -14,8 +19,14 @@ class TokenDefinitionData {
     this.pitch,
     this.alternates,
   });
+
+  factory TokenDefinitionData.fromJson(Map<String, dynamic> json) =>
+      _$TokenDefinitionDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TokenDefinitionDataToJson(this);
 }
 
+@JsonSerializable()
 class TokenDefinitionAlternate {
   final String? id;
   final String? term;
@@ -24,4 +35,9 @@ class TokenDefinitionAlternate {
     this.id,
     this.term,
   });
+
+  factory TokenDefinitionAlternate.fromJson(Map<String, dynamic> json) =>
+      _$TokenDefinitionAlternateFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TokenDefinitionAlternateToJson(this);
 }

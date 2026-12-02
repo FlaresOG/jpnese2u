@@ -1,6 +1,4 @@
-import 'package:jpnese2u/service/tokenize_serv/mecab/model.dart';
 import 'package:jpnese2u/service/tokenize_serv/model.dart';
-import 'package:jpnese2u/service/tokenize_serv/sudachi/model.dart';
 import 'package:jpnese2u/ui/capture_translate/model.dart';
 import 'package:jpnese2u/util/constant/constant.dart';
 
@@ -18,18 +16,8 @@ extension ListRawTokensExt on List<RawToken> {
       }
 
       if (pendingFlush && kSentenceEnders.contains(token.surface)) {
-        if (buffer.last is SudachiToken) {
-          buffer[buffer.length - 1] = (buffer.last as SudachiToken).copyWith
-              .surface(buffer.last.surface + token.surface);
-        } else if (buffer.last is UnidicToken) {
-          buffer[buffer.length - 1] = (buffer.last as UnidicToken).copyWith
-              .surface(buffer.last.surface + token.surface);
-        } else if (buffer.last is IpadicToken) {
-          buffer[buffer.length - 1] = (buffer.last as IpadicToken).copyWith
-              .surface(buffer.last.surface + token.surface);
-        } else {
-          buffer.add(token);
-        }
+        buffer[buffer.length - 1] =
+            buffer.last.withAppendedSurface(token.surface);
       } else {
         buffer.add(token);
       }
